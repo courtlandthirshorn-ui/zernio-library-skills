@@ -1,5 +1,7 @@
 # Shop info
 
+**Chosen shop name: MakerAndLedger** (shows as "Maker & Ledger" on every product, no rebuild needed)
+
 ## Shop name ideas (10)
 
 Etsy shop names: 4 to 20 characters, no spaces, letters and numbers only. Before you pick one,

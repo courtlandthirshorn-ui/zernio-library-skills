@@ -1,7 +1,7 @@
 # Etsy digital products shop
 
 Niche: **business templates for handmade sellers / makers** (pricing, inventory, orders + profit, craft fairs).
-Brand: "Maker & Ledger" (placeholder, pick your real name from `shop/shop-info.md`).
+Shop: **MakerAndLedger** on Etsy, branded "Maker & Ledger" on every product.
 
 ## What's here
 

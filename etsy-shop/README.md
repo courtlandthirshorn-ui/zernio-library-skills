@@ -11,7 +11,8 @@ etsy-shop/
 │   ├── handmade-pricing-calculator/   .xlsx + 3-page PDF (Letter + A4)
 │   ├── craft-inventory-tracker/       .xlsx + 4-page PDF (Letter + A4)
 │   ├── order-and-profit-tracker/      .xlsx + 4-page PDF (Letter + A4)
-│   └── craft-fair-market-planner/     6-page PDF (Letter + A4)
+│   ├── craft-fair-market-planner/     6-page PDF (Letter + A4)
+│   └── maker-business-bundle/         all 4 in one ZIP ($18), 4 listing images
 │       └── listing/                   listing.md (title, 13 tags, description, price) + 5 images 2000x2000
 ├── shop/shop-info.md                  shop names, bio, FAQ, launch checklist
 ├── brand/                             brand guide + fonts (Google Fonts, OFL license)

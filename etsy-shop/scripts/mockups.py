@@ -405,6 +405,81 @@ def configs(jobs):
     return out
 
 
+# --------------------------------------------------------------------------
+# Bundle (uses the finished product images, so its jobs run last)
+# --------------------------------------------------------------------------
+BUNDLE = [("handmade-pricing-calculator", "Pricing Calculator", 6.50),
+          ("craft-inventory-tracker", "Inventory Tracker", 6.50),
+          ("order-and-profit-tracker", "Order & Profit Tracker", 7.50),
+          ("craft-fair-market-planner", "Craft Fair Planner", 4.50)]
+BUNDLE_PRICE = 18.00
+
+
+def bundle_hero():
+    tiles = "".join(
+        f"<div style='width:700px;height:700px;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px "
+        f"rgba(38,50,56,.18)'><img src='{img(PRODUCTS / slug / 'listing' / '01-hero.png')}' "
+        f"style='width:100%;height:100%'></div>" for slug, _, _ in BUNDLE)
+    total = sum(p for _, _, p in BUNDLE)
+    save = round((1 - BUNDLE_PRICE / total) * 100)
+    body = f"""{blobs()}
+    <div style='position:absolute;top:110px;width:100%;text-align:center'>
+      <div class='kick'>4 tools · 1 download</div>
+      <div class='title' style='font-size:140px;margin-top:20px'>Maker Business Bundle</div></div>
+    <div style='position:absolute;top:420px;left:260px;width:1480px;display:flex;flex-wrap:wrap;gap:80px'>{tiles}</div>
+    <div style='position:absolute;right:60px;top:1660px;width:270px;height:270px;border-radius:50%;z-index:5;
+      background:{P["clay"]};color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      transform:rotate(8deg);box-shadow:0 20px 50px rgba(0,0,0,.15)'>
+      <div style='font:600 34px Poppins'>SAVE</div><div style='font:600 96px Poppins;line-height:1'>{save}%</div></div>"""
+    return doc(body)
+
+
+def bundle_value():
+    rows = "".join(
+        f"<div style='display:flex;justify-content:space-between;padding:40px 0;border-bottom:2px solid {P['line']};"
+        f"font-size:48px'><span style='font-family:\"DM Serif Display\";color:{P['teal']}'>{name}</span>"
+        f"<span>${price:.2f}</span></div>" for _, name, price in BUNDLE)
+    total = sum(p for _, _, p in BUNDLE)
+    body = f"""{blobs()}
+    <div style='position:absolute;top:150px;left:200px;right:200px'>
+      <div class='kick'>Better together</div>
+      <div class='title' style='font-size:120px;margin-top:20px'>Everything you need<br>to run your shop</div>
+      <div style='background:#fff;border-radius:34px;padding:40px 80px;margin-top:90px;box-shadow:0 20px 50px rgba(38,50,56,.10)'>
+        {rows}
+        <div style='display:flex;justify-content:space-between;padding:40px 0 10px;font-size:44px;color:{P['muted']}'>
+          <span>Bought separately</span><span style='text-decoration:line-through'>${total:.2f}</span></div>
+        <div style='display:flex;justify-content:space-between;padding:10px 0 30px;font:600 64px Poppins;color:{P['clay']}'>
+          <span>Bundle price</span><span>${BUNDLE_PRICE:.2f}</span></div>
+      </div>
+      <div style='font-size:30px;color:{P['muted']};margin-top:40px;text-align:center'>3 spreadsheets + 17 printable pages · US Letter + A4</div>
+    </div>"""
+    return doc(body)
+
+
+def bundle_jobs(jobs, prods):
+    by = {p["slug"]: p for p in prods}
+    inc = [(by["handmade-pricing-calculator"]["included"][0][0], "Pricing calculator"),
+           (by["craft-inventory-tracker"]["included"][0][0], "Inventory tracker"),
+           (by["order-and-profit-tracker"]["included"][1][0], "Profit dashboard"),
+           (by["handmade-pricing-calculator"]["pages"][0], "Pricing worksheet"),
+           (by["order-and-profit-tracker"]["pages"][1], "Monthly summary"),
+           (by["craft-fair-market-planner"]["included"][2][0], "Market packing list")]
+    b = dict(included_title="3 spreadsheets + 17 printables", included=inc,
+             steps=[("Download", "Get the ZIP instantly from your Etsy Purchases page."),
+                    ("Unzip", "Double-click the ZIP. Each tool has its own folder."),
+                    ("Run your shop", "Price, track stock, log orders and plan markets.")],
+             specs=[("Spreadsheets", "3 x .xlsx · Excel & Google Sheets"), ("Printables", "17 pages, PDF"),
+                    ("Paper sizes", "US Letter + A4"), ("Delivery", "1 ZIP file, instant download")])
+    listing = PRODUCTS / "maker-business-bundle" / "listing"
+    listing.mkdir(parents=True, exist_ok=True)
+    for name, content in [("01-hero", bundle_hero()), ("02-whats-included", included(b)),
+                          ("03-value", bundle_value()), ("04-how-it-works", how(b))]:
+        hp = HTML / f"bundle-{name}.html"
+        hp.write_text(content)
+        jobs.append({"html": str(hp), "out": str(listing / f"{name}.png"), "w": 2000, "h": 2000,
+                     "after_sheets": True})
+
+
 def main():
     jobs = []
     prods = configs(jobs)
@@ -418,6 +493,7 @@ def main():
             hp.write_text(content)
             jobs.append({"html": str(hp), "out": str(listing / f"{name}.png"), "w": 2000, "h": 2000,
                          "after_sheets": True})
+    bundle_jobs(jobs, prods)
     (BUILD / "jobs.json").write_text(json.dumps(jobs, indent=1))
     subprocess.run(["node", str(ROOT / "scripts" / "shoot.js"), str(BUILD / "jobs.json")], check=True)
 

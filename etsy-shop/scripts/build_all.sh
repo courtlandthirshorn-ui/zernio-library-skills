@@ -8,4 +8,5 @@ python3 xlsx_products.py
 python3 verify_xlsx.py      # recalculates in LibreOffice, fails on any formula error
 python3 mockups.py
 python3 listings.py
+python3 bundle.py
 echo "Done."

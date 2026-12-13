@@ -77,9 +77,9 @@ In the spreadsheets, yes, change whatever you want. The PDFs aren't editable.
 **Is this tax or accounting advice?**
 No. These are tracking tools. Check with a tax professional for advice on your situation.
 
-## Bundle idea (do it after your first sales)
-"Maker Business Bundle": all 4 products in one listing at about $18.
-Bought separately they cost $25, so buyers save about 28% and you earn more per sale.
+## Bundle (ready to list)
+"Maker Business Bundle" has all 4 products in one ZIP for $18. Bought separately they cost $25, so buyers
+save about 28%. Everything is in `products/maker-business-bundle/`. List it after the 4 single products.
 
 ## Before you open: checklist
 - [ ] **AI rules:** Check Etsy's current rules (Creativity Standards / House Rules) on AI-made or

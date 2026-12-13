@@ -132,6 +132,39 @@ LISTINGS = [
             "event pages again for every market.\n3. Choose 'Actual size' or 'Fit to page' in your "
             "printer settings.",
     ),
+    dict(
+        slug="maker-business-bundle",
+        title="Small Business Bundle for Makers, Pricing Calculator, Inventory Tracker, Order and Profit "
+              "Spreadsheet, Craft Fair Planner",
+        tags=["business bundle", "etsy seller tools", "small business", "pricing calculator",
+              "inventory tracker", "profit tracker", "order tracker", "craft fair planner",
+              "excel template", "google sheets", "handmade business", "maker spreadsheet",
+              "side hustle"],
+        price="$18.00",
+        price_note="The 4 products cost $25 bought separately, so $18 saves buyers about 28%. Bundles "
+                   "like this usually go for about $12 to $30. List it after the single products so "
+                   "you can point buyers to it.",
+        intro="Every tool you need to run the business side of your handmade shop, in one download. "
+              "Price your products right, keep supplies stocked, see your real monthly profit and "
+              "show up prepared to every craft fair.",
+        included=[
+            "Handmade Pricing Calculator: .xlsx + 3-page printable",
+            "Craft Inventory Tracker: .xlsx + 4-page printable",
+            "Order & Profit Tracker: .xlsx with dashboard + chart, plus a 4-page printable",
+            "Craft Fair & Market Planner: 6-page printable",
+            "3 spreadsheets + 17 printable pages total, every PDF in US Letter and A4",
+        ],
+        formats="• 1 ZIP file (maker-business-bundle.zip) with a folder for each tool\n"
+                "• Spreadsheets: .xlsx, works in Microsoft Excel and Google Sheets (free)\n"
+                "• Printables: PDF in US Letter (8.5 x 11 in) and A4 (210 x 297 mm)",
+        how="1. Download the ZIP from your Etsy Purchases page (use a computer).\n2. Unzip it: "
+            "double-click on Mac or Windows (right-click > Extract All on Windows).\n3. Open each "
+            ".xlsx in Excel or Google Sheets and start with the Start Here tab.\n4. Print the PDFs in "
+            "your paper size.",
+        images="01-hero.png, 02-whats-included.png, 03-value.png, 04-how-it-works.png (2000 x 2000 px). "
+               "Upload in this order, 01 is your thumbnail.",
+        files="maker-business-bundle.zip",
+    ),
 ]
 
 
@@ -140,8 +173,9 @@ def render(d):
     desc = (f"{d['intro']}\n\nWHAT'S INCLUDED\n{included}\n\nFILE FORMATS + SIZES\n{d['formats']}\n"
             + FOOTER.format(how=d["how"]))
     tags = "\n".join(f"{i}. {t} ({len(t)})" for i, t in enumerate(d["tags"], 1))
-    imgs = ("01-hero.png, 02-whats-included.png, 03-feature.png, 04-feature.png, "
+    imgs = d.get("images") or ("01-hero.png, 02-whats-included.png, 03-feature.png, 04-feature.png, "
             "05-how-it-works.png (2000 x 2000 px). Upload in this order, 01 is your thumbnail.")
+    files = d.get("files", "the files from the product folder (not this listing folder)")
     return f"""# Etsy listing: {d['slug']}
 
 ## Title ({len(d['title'])}/140 characters)
@@ -166,7 +200,7 @@ what the top sellers charge before you publish.
 ```
 
 ## Listing settings
-- Type: Digital files. Upload the files from the product folder (not this listing folder).
+- Type: Digital files. Upload {files}.
 - Who made it: I did. What is it: A finished product. When was it made: 2020 to 2026.
 - AI disclosure: check Etsy's current Creativity Standards / AI policy and tick the box or add a note if it applies.
 """

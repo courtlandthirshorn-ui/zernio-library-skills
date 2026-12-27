@@ -40,8 +40,9 @@ def main():
     fb = os.path.join(HERE, "sfx", "flashbang.mp3")
     have_fb = os.path.exists(fb)
     inputs += ["-i", fb] if have_fb else ["-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo"]
-    vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,"
-          f"trim=0:{L:.3f},setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.35:color=white[g]")
+    vf = (f"[0:v]fps={FPS},trim=0:{L:.3f},setpts=PTS-STARTPTS,split[m1][m2];"
+          f"[m1]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=25:2,eq=brightness=-0.2[bg];"
+          f"[m2]scale={W}:-2[fg];[bg][fg]overlay=0:(H-h)/2,setsar=1,fade=t=in:st=0:d=0.35:color=white[g]")
     last = "g"
     if quote:
         qp = os.path.join(tmp, "q.png")

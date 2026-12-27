@@ -117,7 +117,14 @@ def main():
 
     bleeps = list(s.get("bleep", []))
     if s.get("transcript"):
-        bleeps += curse_ranges(s["transcript"])
+        rs = curse_ranges(s["transcript"])
+        if s.get("segments"):  # transcript is in src time: map onto the joined timeline
+            mapped, off = [], 0.0
+            for a, b in s["segments"]:
+                mapped += [[off + max(x, a) - a, off + min(y, b) - a] for x, y in rs if y > a and x < b]
+                off += b - a
+            rs = mapped
+        bleeps += rs
     if bleeps:
         en = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in bleeps)
         af = (f"[0:a]volume=0:enable='{en}'[mut];"

@@ -4,7 +4,9 @@
 # logs to clip-state/posted.csv (tracked in git) and posts/ (local).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
-set -a; . ./.env; set +a
+ENVKEY="${ZERNIO_API_KEY:-}"; set -a; . ./.env; set +a
+case "$ZERNIO_API_KEY" in ""|*your*|*YOUR*|*placeholder*|*xxx*) ZERNIO_API_KEY="$ENVKEY";; esac
+[ -n "$ZERNIO_API_KEY" ] || { echo "no ZERNIO_API_KEY"; exit 1; }
 VID="$1"; TITLE="$2"; DESC="${3:-$2}"; ACC="${4:-6b071aeb26282efeda4b5a36}"
 API=https://zernio.com/api/v1; AUTH="Authorization: Bearer $ZERNIO_API_KEY"
 SLUG=$(basename "$VID" .mp4); TMP=$(mktemp -d)

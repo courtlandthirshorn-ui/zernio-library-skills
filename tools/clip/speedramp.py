@@ -36,7 +36,7 @@ def resolve(p, folders):
         return p
     for f in folders:
         for cand in (os.path.join(f, p), os.path.join(f, p + ".mp3"), os.path.join(f, p + ".gif"),
-                     os.path.join(f, p + ".mp4"), os.path.join(f, p + ".wav")):
+                     os.path.join(f, p + ".mp4"), os.path.join(f, p + ".jpg"), os.path.join(f, p + ".wav")):
             if os.path.exists(cand):
                 return cand
     sys.exit(f"can't find {p}")
@@ -50,10 +50,14 @@ def piece(src, a, b, rate, out):
 
 
 def meme_piece(meme, sfx, dur, out):
-    inp = ["-ignore_loop", "0", "-i", meme] if meme.lower().endswith(".gif") else ["-stream_loop", "-1", "-i", meme]
+    low = meme.lower()
+    inp = (["-ignore_loop", "0", "-i", meme] if low.endswith(".gif") else
+           ["-loop", "1", "-i", meme] if low.endswith((".jpg", ".jpeg", ".png", ".webp")) else
+           ["-stream_loop", "-1", "-i", meme])
     run(["ffmpeg", "-v", "error", "-y", *inp, "-i", sfx, "-filter_complex",
-         f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,"
-         f"trim=0:{dur:.3f},setpts=PTS-STARTPTS[v];"
+         f"[0:v]fps={FPS},trim=0:{dur:.3f},setpts=PTS-STARTPTS,split[m1][m2];"
+         f"[m1]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=25:2,eq=brightness=-0.2[bg];"
+         f"[m2]scale={W}:-2[fg];[bg][fg]overlay=0:(H-h)/2,setsar=1[v];"
          f"[1:a]aresample={SR},aformat=channel_layouts=stereo,apad,atrim=0:{dur:.3f},asetpts=PTS-STARTPTS[a]",
          "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}", *ENC, out])
 
@@ -91,7 +95,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="ramp_")
     parts = []
     ins_sorted = sorted(ins, key=lambda c: float(c["at"]))
-    folders_m = [os.path.join(REPO, "media", "reacts"), os.path.join(REPO, "media", "gifs"), REPO]
+    folders_m = [os.path.join(HERE, "memes"), os.path.join(REPO, "media", "reacts"), os.path.join(REPO, "media", "gifs"), REPO]
     for i in range(len(cuts) - 1):
         s, e = cuts[i], cuts[i + 1]
         for c in ins_sorted:

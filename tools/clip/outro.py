@@ -33,7 +33,10 @@ def main():
     tmp = tempfile.mkdtemp(prefix="outro_")
     out_tail = os.path.join(tmp, "tail.mp4")
 
-    inputs = ["-ignore_loop", "0", "-i", gif] if gif.lower().endswith(".gif") else ["-stream_loop", "-1", "-i", gif]
+    low = gif.lower()
+    inputs = (["-ignore_loop", "0", "-i", gif] if low.endswith(".gif") else
+              ["-loop", "1", "-i", gif] if low.endswith((".jpg", ".jpeg", ".png", ".webp")) else
+              ["-stream_loop", "-1", "-i", gif])
     fb = os.path.join(HERE, "sfx", "flashbang.mp3")
     have_fb = os.path.exists(fb)
     inputs += ["-i", fb] if have_fb else ["-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo"]

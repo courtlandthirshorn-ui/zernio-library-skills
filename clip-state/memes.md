@@ -3,7 +3,7 @@
 ## In git: tools/clip/memes/ (user sent Dec 27; these survive resets)
 son-crine.mp4 (Son 😭 crine), say-wallahi.jpg, mon-dieu-dog.jpg, flight-crying-laughing.jpg,
 speed-holding-laugh.mp4, skeleton-shield.mp4, young-dabo-crying.mp4, druski-holding-laugh.mp4, ts-so-tuff.jpg
-Not fetched yet: Sonion (knowyourmeme link, host blocked).
+sonion.jpg (son 😭😭😭😭😭)
 
 ## Old approved set (files LOST in the Dec 25 reset; usable again only if the user re-sends)
 media/reacts: angry-birds-red-ear, eyes-closed-chain, patrick-bottle, soldier-stare, son-baby,

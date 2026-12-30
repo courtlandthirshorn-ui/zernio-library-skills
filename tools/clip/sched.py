@@ -14,7 +14,7 @@ if os.path.exists(p):
 recent = [t for t in posted if now - t < dt.timedelta(hours=24)]
 cands = sorted(dt.datetime.combine(now.date() + dt.timedelta(days=d), dt.time(h, m), dt.timezone.utc)
                for d in (0, 1) for h, m in SLOTS)
-nxt = next(c for c in cands if c > now - dt.timedelta(minutes=5))
+nxt = next(c for c in cands if c > now - dt.timedelta(minutes=15))
 done = any(abs((t - nxt).total_seconds()) < 1800 for t in posted)
 mins = (nxt - now).total_seconds() / 60
 if len(recent) < 3 and not done and mins <= 60:

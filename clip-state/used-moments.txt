@@ -25,3 +25,4 @@ jynxzi 2970590878 scouted 2113,2663,3579,3837,4140,4601,8205(golden fork),9044,1
 2974000329: 10030-10140 Doom bathroom (scouted, too little talk, skip)
 2971163631: 2410-2530 ten-streak (scouted again, weak, skip)
 2974260911: 5425-5760 jynxzi51-lost-with-seven-queens (used); 5302 stalemate with 40 material (unused, good), 5000-5300 8-queen game
+2974260911: 5190-5330 jynxzi52-actually-beat-hikaru (used; it was a WIN not stalemate)
